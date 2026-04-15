@@ -5,9 +5,9 @@
 
             {{-- ── SESSION ALERTS ───────────────────────────────── --}}
             @if (session('success'))
-                <div style="background:rgba(0,212,138,.08);border:1px solid rgba(0,212,138,.25);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-                    <i class="bi bi-check-circle-fill" style="color:#00d48a;font-size:15px;flex-shrink:0;"></i>
-                    <span style="font-size:13px;color:#00d48a;">{{ session('success') }}</span>
+                <div style="background:rgba(38,222,129,.08);border:1px solid rgba(38,222,129,.25);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                    <i class="bi bi-check-circle-fill" style="color:#26de81;font-size:15px;flex-shrink:0;"></i>
+                    <span style="font-size:13px;color:#26de81;">{{ session('success') }}</span>
                 </div>
             @endif
             @if (session('error'))
@@ -26,7 +26,7 @@
 
             {{-- ── COIN HEADER ──────────────────────────────────── --}}
             <div class="mb-3" style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 60%,#0a1118 100%);border:1px solid #1a2235;border-radius:20px;padding:16px;position:relative;overflow:hidden;">
-                <div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,138,.08) 0%,transparent 65%);pointer-events:none;"></div>
+                <div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(38,222,129,.08) 0%,transparent 65%);pointer-events:none;"></div>
                 <div style="display:flex;align-items:center;gap:14px;position:relative;">
                     <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,{{ $coinInfo['color'] }} 0%,{{ $coinInfo['color'] }}bb 100%);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;flex-shrink:0;">
                         <i class="{{ $coinInfo['icon'] }}"></i>
@@ -36,7 +36,7 @@
                         <div style="font-size:11px;color:#3a4d66;">{{ $coinInfo['name'] }}</div>
                     </div>
                     <div style="text-align:right;flex-shrink:0;">
-                        <div style="font-family:monospace;font-size:20px;font-weight:700;color:#f5a623;">{{ count($openSignals) }}</div>
+                        <div style="font-family:monospace;font-size:20px;font-weight:700;color:#00d2e6;">{{ count($openSignals) }}</div>
                         <div style="font-size:10px;color:#3a4d66;">Open Signals</div>
                     </div>
                 </div>
@@ -44,7 +44,7 @@
 
             {{-- ── BALANCE SUMMARY ──────────────────────────────── --}}
             <div class="mb-3" style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 60%,#0a1118 100%);border:1px solid #1a2235;border-radius:20px;padding:16px;position:relative;overflow:hidden;">
-                <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,212,138,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,138,.025) 1px,transparent 1px);background-size:28px 28px;"></div>
+                <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(38,222,129,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(38,222,129,.025) 1px,transparent 1px);background-size:28px 28px;"></div>
                 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:relative;">
                     <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 10px 8px;">
                         <div style="font-size:9px;color:#3a4d66;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">Trade</div>
@@ -52,11 +52,11 @@
                     </div>
                     <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 10px 8px;">
                         <div style="font-size:9px;color:#3a4d66;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">Available</div>
-                        <div style="font-family:monospace;font-size:13px;font-weight:700;color:#00d48a;">$&nbsp;{{ number_format(auth()->user()->getAvailableTradeBalance(), 2) }}</div>
+                        <div style="font-family:monospace;font-size:13px;font-weight:700;color:#26de81;">$&nbsp;{{ number_format(auth()->user()->getAvailableTradeBalance(), 2) }}</div>
                     </div>
                     <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 10px 8px;">
                         <div style="font-size:9px;color:#3a4d66;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">Locked</div>
-                        <div style="font-family:monospace;font-size:13px;font-weight:700;color:#f5a623;">$&nbsp;{{ number_format(auth()->user()->locked_balance, 2) }}</div>
+                        <div style="font-family:monospace;font-size:13px;font-weight:700;color:#00d2e6;">$&nbsp;{{ number_format(auth()->user()->locked_balance, 2) }}</div>
                     </div>
                 </div>
             </div>
@@ -104,15 +104,15 @@
                         <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;">
                             <div style="flex:1;min-width:0;">
                                 <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px;">
-                                    <i class="bi bi-broadcast" style="font-size:12px;color:#f5a623;"></i>
+                                    <i class="bi bi-broadcast" style="font-size:12px;color:#00d2e6;"></i>
                                     <span style="font-size:14px;font-weight:700;color:#e2eaf8;">{{ $signal->title }}</span>
                                 </div>
                                 @if ($signal->description)
                                     <div style="font-size:11px;color:#3a4d66;line-height:1.4;">{{ Str::limit($signal->description, 60) }}</div>
                                 @endif
                             </div>
-                            <span style="display:inline-flex;align-items:center;gap:4px;background:rgba(0,212,138,.10);border:1px solid rgba(0,212,138,.20);border-radius:99px;padding:3px 9px;font-size:10px;font-weight:700;color:#00d48a;flex-shrink:0;margin-left:8px;">
-                                <span style="width:5px;height:5px;border-radius:50%;background:#00d48a;animation:xi-blink 1.6s infinite;"></span> OPEN
+                            <span style="display:inline-flex;align-items:center;gap:4px;background:rgba(38,222,129,.10);border:1px solid rgba(38,222,129,.20);border-radius:99px;padding:3px 9px;font-size:10px;font-weight:700;color:#26de81;flex-shrink:0;margin-left:8px;">
+                                <span style="width:5px;height:5px;border-radius:50%;background:#26de81;animation:xi-blink 1.6s infinite;"></span> OPEN
                             </span>
                         </div>
 
@@ -126,7 +126,7 @@
                             </div>
                             <div style="background:rgba(255,255,255,.03);border:1px solid #1a2235;border-radius:8px;padding:8px 10px;">
                                 <div style="font-size:9px;color:#3a4d66;letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px;">Settlement Price</div>
-                                <div style="font-family:monospace;font-size:13px;font-weight:700;color:#f5a623;">
+                                <div style="font-family:monospace;font-size:13px;font-weight:700;color:#00d2e6;">
                                     @if ($isPending || !$signal->target_price) ~ @else ${{ number_format($signal->target_price, 2) }} @endif
                                 </div>
                             </div>
@@ -139,7 +139,7 @@
                                     <i class="bi bi-check-circle-fill"></i> Joined
                                 </span>
                             @else
-                                <a href="{{ route('member.invest.detail', ['signal_id' => $signal->id]) }}" style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f5a623 0%,#e08800 100%);border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;color:#080b12;text-decoration:none;">
+                                <a href="{{ route('member.invest.detail', ['signal_id' => $signal->id]) }}" style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#00d2e6 0%,#e08800 100%);border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;color:#080b12;text-decoration:none;">
                                     <i class="bi bi-eye"></i> View Detail
                                 </a>
                             @endif
@@ -157,8 +157,8 @@
             </div>
 
             {{-- ── INFO CARD ────────────────────────────────────── --}}
-            <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-left:3px solid #f5a623;border-radius:14px;padding:14px 16px;display:flex;align-items:flex-start;gap:10px;">
-                <i class="bi bi-info-circle-fill" style="font-size:16px;color:#f5a623;flex-shrink:0;margin-top:1px;"></i>
+            <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-left:3px solid #00d2e6;border-radius:14px;padding:14px 16px;display:flex;align-items:flex-start;gap:10px;">
+                <i class="bi bi-info-circle-fill" style="font-size:16px;color:#00d2e6;flex-shrink:0;margin-top:1px;"></i>
                 <div>
                     <div style="font-size:12px;font-weight:700;color:#e2eaf8;margin-bottom:6px;">How It Works</div>
                     <div style="display:flex;flex-direction:column;gap:4px;">
@@ -188,9 +188,9 @@
             transition: all .15s;
         }
         .xc-tf.active {
-            background: #f5a623;
+            background: #00d2e6;
             color: #080b12;
-            border-color: #f5a623;
+            border-color: #00d2e6;
         }
         .xc-tf:hover:not(.active) { color: #e2eaf8; }
         @keyframes xi-blink { 0%,100%{opacity:1} 50%{opacity:.15} }

@@ -12,21 +12,21 @@
                     @endphp
                     <div style="font-size:11px;color:#3a4d66;letter-spacing:.6px;margin-bottom:3px;">{{ $greet }} 👋</div>
                     <h5 class="mb-0 fw-bold" style="letter-spacing:-.4px;color:#e2eaf8;">
-                        Halo, <span style="color:#00d48a;">{{ $user->username }}</span>
+                        Halo, <span style="color:#26de81;">{{ $user->username }}</span>
                     </h5>
                 </div>
                 <div style="width:38px;height:38px;border-radius:11px;background:#0d1120;border:1px solid #1a2235;display:flex;align-items:center;justify-content:center;font-size:15px;color:#7a8fad;position:relative;flex-shrink:0;">
                     <i class="bi bi-bell"></i>
-                    <span style="position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#f5a623;border:1.5px solid #080b12;"></span>
+                    <span style="position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#00d2e6;border:1.5px solid #080b12;"></span>
                 </div>
             </div>
 
             {{-- ── BALANCE CARD ────────────────────────────────── --}}
             <div class="mb-3" style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 60%,#0a1118 100%);border:1px solid #1a2235;border-radius:20px;padding:20px;position:relative;overflow:hidden;">
                 {{-- grid overlay --}}
-                <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,212,138,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,138,.03) 1px,transparent 1px);background-size:28px 28px;"></div>
+                <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(38,222,129,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(38,222,129,.03) 1px,transparent 1px);background-size:28px 28px;"></div>
                 {{-- glow sudut kanan atas --}}
-                <div style="position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,138,.10) 0%,transparent 65%);pointer-events:none;"></div>
+                <div style="position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(38,222,129,.10) 0%,transparent 65%);pointer-events:none;"></div>
 
                 {{-- Baris 1: Penilaian Aset (kiri) | USD (kanan) --}}
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
@@ -38,14 +38,14 @@
                 </div>
 
                 {{-- Angka besar --}}
-                <div style="font-family:monospace;font-size:36px;font-weight:700;color:#f5a623;letter-spacing:-1px;line-height:1;margin-bottom:4px;">
+                <div style="font-family:monospace;font-size:36px;font-weight:700;color:#00d2e6;letter-spacing:-1px;line-height:1;margin-bottom:4px;">
                     {{ number_format($userBalance, 2) }}
                 </div>
 
                 {{-- Baris 2: ≈$ (kiri) | Penghasilan hari ini (kanan) --}}
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
                     <span style="font-size:12px;color:#3a4d66;">≈${{ number_format($userBalance, 2) }}</span>
-                    <span style="font-size:12px;color:#3a4d66;">Penghasilan hari ini: <span style="color:#f5a623;font-family:monospace;">0.00</span></span>
+                    <span style="font-size:12px;color:#3a4d66;">Penghasilan hari ini: <span style="color:#00d2e6;font-family:monospace;">0.00</span></span>
                 </div>
 
                 {{-- Sub balances (tidak diubah) --}}
@@ -56,21 +56,21 @@
                     </div>
                     <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 10px 8px;">
                         <div style="font-size:9px;color:#3a4d66;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">Available</div>
-                        <div style="font-family:monospace;font-size:13px;font-weight:700;color:#00d48a;">$&nbsp;{{ number_format(auth()->user()->getAvailableTradeBalance(), 2) }}</div>
+                        <div style="font-family:monospace;font-size:13px;font-weight:700;color:#26de81;">$&nbsp;{{ number_format(auth()->user()->getAvailableTradeBalance(), 2) }}</div>
                     </div>
                     <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 10px 8px;">
                         <div style="font-size:9px;color:#3a4d66;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">Locked</div>
-                        <div style="font-family:monospace;font-size:13px;font-weight:700;color:#f5a623;">$&nbsp;{{ number_format(auth()->user()->locked_balance, 2) }}</div>
+                        <div style="font-family:monospace;font-size:13px;font-weight:700;color:#00d2e6;">$&nbsp;{{ number_format(auth()->user()->locked_balance, 2) }}</div>
                     </div>
                 </div>
             </div>
 
             {{-- ── ANNOUNCEMENT ─────────────────────────────────── --}}
             @if ($announcement && !empty($announcement))
-                <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-left:3px solid #f5a623;border-radius:14px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;">
-                    <i class="bi bi-megaphone-fill" style="font-size:14px;color:#f5a623;flex-shrink:0;margin-top:1px;"></i>
+                <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-left:3px solid #00d2e6;border-radius:14px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;">
+                    <i class="bi bi-megaphone-fill" style="font-size:14px;color:#00d2e6;flex-shrink:0;margin-top:1px;"></i>
                     <div>
-                        <div style="font-size:10px;font-weight:700;color:#f5a623;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px;">Pengumuman</div>
+                        <div style="font-size:10px;font-weight:700;color:#00d2e6;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px;">Pengumuman</div>
                         <div style="font-size:12px;color:#7a8fad;line-height:1.55;">{{ $announcement }}</div>
                     </div>
                 </div>
@@ -82,8 +82,8 @@
                 {{-- header --}}
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 13px;border-bottom:1px solid #1a2235;">
                     <span style="font-size:13px;font-weight:700;color:#e2eaf8;">Market Overview</span>
-                    <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,212,138,.07);border:1px solid rgba(0,212,138,.18);border-radius:99px;padding:3px 10px;font-size:10px;font-weight:700;color:#00d48a;letter-spacing:.6px;">
-                        <span style="width:5px;height:5px;border-radius:50%;background:#00d48a;display:inline-block;flex-shrink:0;animation:xi-blink 1.6s infinite;"></span>
+                    <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(38,222,129,.07);border:1px solid rgba(38,222,129,.18);border-radius:99px;padding:3px 10px;font-size:10px;font-weight:700;color:#26de81;letter-spacing:.6px;">
+                        <span style="width:5px;height:5px;border-radius:50%;background:#26de81;display:inline-block;flex-shrink:0;animation:xi-blink 1.6s infinite;"></span>
                         LIVE
                     </span>
                 </div>
@@ -205,7 +205,7 @@
 
     <style>
         @keyframes xi-blink   { 0%,100%{opacity:1} 50%{opacity:.15} }
-        @keyframes xi-pulse-g { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,212,138,.4)} 50%{opacity:.7;box-shadow:0 0 0 5px rgba(0,212,138,0)} }
+        @keyframes xi-pulse-g { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(38,222,129,.4)} 50%{opacity:.7;box-shadow:0 0 0 5px rgba(38,222,129,0)} }
 
         /* ── coin row — completely self-contained, no theme dependency ── */
         .xi-row {
@@ -245,7 +245,7 @@
             flex-shrink: 0;
             opacity: .6;
         }
-        .sp-up .xi-sb { background: #00d48a; }
+        .sp-up .xi-sb { background: #26de81; }
         .sp-dn .xi-sb { background: #f04f5a; }
         .xi-row:hover .xi-sb { opacity: .9; }
 
@@ -266,7 +266,7 @@
             padding: 2px 7px; border-radius: 5px;
             white-space: nowrap;
         }
-        .xi-pill.up { background: rgba(0,212,138,.1);  color: #00d48a; }
+        .xi-pill.up { background: rgba(38,222,129,.1);  color: #26de81; }
         .xi-pill.dn { background: rgba(240,79,90,.1);  color: #f04f5a; }
     </style>
 

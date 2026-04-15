@@ -5,9 +5,9 @@
 
             {{-- ── SESSION ALERTS ───────────────────────────────── --}}
             @if (session('success'))
-                <div style="background:rgba(0,212,138,.08);border:1px solid rgba(0,212,138,.25);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-                    <i class="bi bi-check-circle-fill" style="color:#00d48a;font-size:15px;flex-shrink:0;"></i>
-                    <span style="font-size:13px;color:#00d48a;">{{ session('success') }}</span>
+                <div style="background:rgba(38,222,129,.08);border:1px solid rgba(38,222,129,.25);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                    <i class="bi bi-check-circle-fill" style="color:#26de81;font-size:15px;flex-shrink:0;"></i>
+                    <span style="font-size:13px;color:#26de81;">{{ session('success') }}</span>
                 </div>
             @endif
             @if (session('error'))
@@ -21,7 +21,7 @@
             <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-radius:20px;overflow:hidden;">
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 13px;border-bottom:1px solid #1a2235;">
                     <span style="font-size:13px;font-weight:700;color:#e2eaf8;">Data Diri</span>
-                    <a href="{{ route('member.verification.index') }}" style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,212,138,.08);border:1px solid rgba(0,212,138,.18);border-radius:8px;padding:5px 12px;font-size:11px;font-weight:700;color:#00d48a;text-decoration:none;">
+                    <a href="{{ route('member.verification.index') }}" style="display:inline-flex;align-items:center;gap:5px;background:rgba(38,222,129,.08);border:1px solid rgba(38,222,129,.18);border-radius:8px;padding:5px 12px;font-size:11px;font-weight:700;color:#26de81;text-decoration:none;">
                         <i class="bi bi-shield-check" style="font-size:11px;"></i> Verifikasi Akun
                     </a>
                 </div>
@@ -33,7 +33,7 @@
                         <div>
                             <div style="font-size:15px;font-weight:700;color:#e2eaf8;margin-bottom:4px;">{{ $user->name }}</div>
                             <div style="display:flex;align-items:center;gap:5px;">
-                                <i class="bi bi-telephone-fill" style="font-size:11px;color:#f5a623;"></i>
+                                <i class="bi bi-telephone-fill" style="font-size:11px;color:#00d2e6;"></i>
                                 <span style="font-size:12px;color:#7a8fad;">{{ $user->phone }}</span>
                             </div>
                         </div>
@@ -43,18 +43,18 @@
 
             {{-- ── CARD 2: BALANCE ──────────────────────────────── --}}
             <div class="mb-3" style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 60%,#0a1118 100%);border:1px solid #1a2235;border-radius:20px;padding:18px;position:relative;overflow:hidden;">
-                <div style="position:absolute;top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.10) 0%,transparent 65%);pointer-events:none;"></div>
-                <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,212,138,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,138,.025) 1px,transparent 1px);background-size:28px 28px;"></div>
+                <div style="position:absolute;top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(0,210,230,.10) 0%,transparent 65%);pointer-events:none;"></div>
+                <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(38,222,129,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(38,222,129,.025) 1px,transparent 1px);background-size:28px 28px;"></div>
 
                 {{-- Total Balance --}}
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;position:relative;">
                     <div>
                         <div style="font-size:10px;color:#3a4d66;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px;">Total Balance</div>
-                        <div style="font-family:monospace;font-size:28px;font-weight:700;color:#f5a623;letter-spacing:-1px;line-height:1;">{{ number_format($balanceBreakdown['total_balance'], 2) }}</div>
+                        <div style="font-family:monospace;font-size:28px;font-weight:700;color:#00d2e6;letter-spacing:-1px;line-height:1;">{{ number_format($balanceBreakdown['total_balance'], 2) }}</div>
                         <div style="font-size:11px;color:#3a4d66;margin-top:3px;">USDT · Exchange + Trade</div>
                     </div>
-                    <div style="width:40px;height:40px;border-radius:12px;background:rgba(245,166,35,.10);border:1px solid rgba(245,166,35,.20);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="bi bi-wallet2" style="font-size:17px;color:#f5a623;"></i>
+                    <div style="width:40px;height:40px;border-radius:12px;background:rgba(0,210,230,.10);border:1px solid rgba(0,210,230,.20);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i class="bi bi-wallet2" style="font-size:17px;color:#00d2e6;"></i>
                     </div>
                 </div>
 
@@ -76,11 +76,11 @@
                             <div style="border-top:1px solid #1a2235;padding-top:7px;margin-top:2px;display:flex;flex-direction:column;gap:7px;">
                                 <div style="display:flex;justify-content:space-between;align-items:center;">
                                     <span style="font-size:12px;color:#7a8fad;padding-left:14px;">└ Locked (Trading)</span>
-                                    <span style="font-size:12px;font-weight:700;color:#f5a623;font-family:monospace;">-{{ number_format($balanceBreakdown['locked_balance'], 2) }} USDT</span>
+                                    <span style="font-size:12px;font-weight:700;color:#00d2e6;font-family:monospace;">-{{ number_format($balanceBreakdown['locked_balance'], 2) }} USDT</span>
                                 </div>
                                 <div style="display:flex;justify-content:space-between;align-items:center;">
                                     <span style="font-size:12px;color:#7a8fad;padding-left:14px;">└ Available</span>
-                                    <span style="font-size:12px;font-weight:700;color:#00d48a;font-family:monospace;">{{ number_format($balanceBreakdown['available_trade_balance'], 2) }} USDT</span>
+                                    <span style="font-size:12px;font-weight:700;color:#26de81;font-family:monospace;">{{ number_format($balanceBreakdown['available_trade_balance'], 2) }} USDT</span>
                                 </div>
                             </div>
                         @endif
@@ -93,16 +93,16 @@
 
                     {{-- Income --}}
                     <div style="font-size:9px;color:#3a4d66;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:5px;">
-                        <i class="bi bi-arrow-down-circle" style="font-size:10px;color:#00d48a;"></i> Total Income
+                        <i class="bi bi-arrow-down-circle" style="font-size:10px;color:#26de81;"></i> Total Income
                     </div>
                     <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;">
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <span style="font-size:12px;color:#7a8fad;padding-left:6px;">Deposits</span>
-                            <span style="font-size:12px;font-weight:700;color:#00d48a;font-family:monospace;">+{{ number_format($balanceBreakdown['total_deposits'], 2) }} USDT</span>
+                            <span style="font-size:12px;font-weight:700;color:#26de81;font-family:monospace;">+{{ number_format($balanceBreakdown['total_deposits'], 2) }} USDT</span>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <span style="font-size:12px;color:#7a8fad;padding-left:6px;">Commissions</span>
-                            <span style="font-size:12px;font-weight:700;color:#00d48a;font-family:monospace;">+{{ number_format($balanceBreakdown['total_commissions'], 2) }} USDT</span>
+                            <span style="font-size:12px;font-weight:700;color:#26de81;font-family:monospace;">+{{ number_format($balanceBreakdown['total_commissions'], 2) }} USDT</span>
                         </div>
                     </div>
 
@@ -139,11 +139,11 @@
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <span style="font-size:12px;color:#7a8fad;">Achieved</span>
-                            <span style="font-size:12px;font-weight:700;color:#00d48a;font-family:monospace;">{{ number_format($balanceBreakdown['achieved_volume'], 2) }} USDT</span>
+                            <span style="font-size:12px;font-weight:700;color:#26de81;font-family:monospace;">{{ number_format($balanceBreakdown['achieved_volume'], 2) }} USDT</span>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <span style="font-size:12px;color:#7a8fad;">Remaining</span>
-                            <span style="font-size:12px;font-weight:700;color:#f5a623;font-family:monospace;">{{ number_format($balanceBreakdown['remaining_volume'], 2) }} USDT</span>
+                            <span style="font-size:12px;font-weight:700;color:#00d2e6;font-family:monospace;">{{ number_format($balanceBreakdown['remaining_volume'], 2) }} USDT</span>
                         </div>
                     </div>
                     {{-- Progress Bar --}}
@@ -156,10 +156,10 @@
 
                 {{-- Action Buttons --}}
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;position:relative;">
-                    <a href="{{ route('member.deposit.index') }}" style="display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#f5a623 0%,#e08800 100%);border:none;border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:#080b12;text-decoration:none;box-shadow:0 4px 14px rgba(245,166,35,.25);">
+                    <a href="{{ route('member.deposit.index') }}" style="display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#00d2e6 0%,#e08800 100%);border:none;border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:#080b12;text-decoration:none;box-shadow:0 4px 14px rgba(0,210,230,.25);">
                         <i class="bi bi-plus-circle"></i> Deposit
                     </a>
-                    <a href="{{ route('member.withdraw.index') }}" style="display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.25);border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:#f5a623;text-decoration:none;">
+                    <a href="{{ route('member.withdraw.index') }}" style="display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(0,210,230,.08);border:1px solid rgba(0,210,230,.25);border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:#00d2e6;text-decoration:none;">
                         <i class="bi bi-arrow-up-circle"></i> Withdraw
                     </a>
                 </div>
@@ -177,11 +177,11 @@
                 {{-- Tabs --}}
                 <div style="display:flex;border-bottom:1px solid #1a2235;background:rgba(255,255,255,.02);">
                     @foreach([['deposit','Deposit','bi-arrow-down-circle',$deposits->count()],['withdrawal','Withdrawal','bi-arrow-up-circle',$withdrawals->count()],['commission','Commission','bi-gift',$commissions->count()]] as [$key,$label,$icon,$count])
-                    <button class="xa-tab {{ $loop->first ? 'active' : '' }}" onclick="switchTransactionTab('{{ $key }}')" style="flex:1;padding:11px 6px;background:transparent;border:none;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;position:relative;color:{{ $loop->first ? '#f5a623' : '#3a4d66' }};">
+                    <button class="xa-tab {{ $loop->first ? 'active' : '' }}" onclick="switchTransactionTab('{{ $key }}')" style="flex:1;padding:11px 6px;background:transparent;border:none;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;position:relative;color:{{ $loop->first ? '#00d2e6' : '#3a4d66' }};">
                         <i class="bi {{ $icon }}" style="font-size:12px;"></i>
                         {{ $label }}
-                        <span style="background:{{ $loop->first ? '#f5a623' : 'rgba(255,255,255,.06)' }};color:{{ $loop->first ? '#080b12' : '#3a4d66' }};border-radius:6px;padding:1px 6px;font-size:10px;font-weight:700;">{{ $count }}</span>
-                        @if($loop->first)<span class="xa-tab-line" style="position:absolute;bottom:0;left:0;right:0;height:2px;background:#f5a623;"></span>@endif
+                        <span style="background:{{ $loop->first ? '#00d2e6' : 'rgba(255,255,255,.06)' }};color:{{ $loop->first ? '#080b12' : '#3a4d66' }};border-radius:6px;padding:1px 6px;font-size:10px;font-weight:700;">{{ $count }}</span>
+                        @if($loop->first)<span class="xa-tab-line" style="position:absolute;bottom:0;left:0;right:0;height:2px;background:#00d2e6;"></span>@endif
                     </button>
                     @endforeach
                 </div>
@@ -190,8 +190,8 @@
                 <div id="deposit-list" class="xa-list active">
                     @forelse($deposits as $deposit)
                         <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(26,34,53,.8);">
-                            <div style="width:38px;height:38px;border-radius:11px;background:rgba(0,212,138,.10);border:1px solid rgba(0,212,138,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                <i class="bi bi-arrow-down-circle" style="font-size:17px;color:#00d48a;"></i>
+                            <div style="width:38px;height:38px;border-radius:11px;background:rgba(38,222,129,.10);border:1px solid rgba(38,222,129,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <i class="bi bi-arrow-down-circle" style="font-size:17px;color:#26de81;"></i>
                             </div>
                             <div style="flex:1;min-width:0;">
                                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
@@ -200,14 +200,14 @@
                                         <div style="font-size:11px;color:#3a4d66;font-family:monospace;">{{ $deposit->reference }}</div>
                                     </div>
                                     <div style="text-align:right;">
-                                        <div style="font-size:13px;font-weight:700;color:#00d48a;font-family:monospace;">+{{ number_format($deposit->amount, 2) }}</div>
+                                        <div style="font-size:13px;font-weight:700;color:#26de81;font-family:monospace;">+{{ number_format($deposit->amount, 2) }}</div>
                                         <span class="xa-status {{ $deposit->status }}">{{ ucfirst($deposit->status) }}</span>
                                     </div>
                                 </div>
                                 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
                                     <span style="font-size:11px;color:#3a4d66;"><i class="bi bi-calendar3 me-1"></i>{{ $deposit->created_at->format('d M Y, H:i') }}</span>
                                     @if ($deposit->payment_method)
-                                        <span style="font-size:11px;color:#f5a623;"><i class="bi bi-credit-card me-1"></i>{{ ucfirst(str_replace('_', ' ', $deposit->payment_method)) }}</span>
+                                        <span style="font-size:11px;color:#00d2e6;"><i class="bi bi-credit-card me-1"></i>{{ ucfirst(str_replace('_', ' ', $deposit->payment_method)) }}</span>
                                     @endif
                                 </div>
                             </div>
@@ -220,7 +220,7 @@
                     @endforelse
                     @if ($deposits->count() > 0)
                         <div style="padding:12px 16px;">
-                            <a href="{{ route('member.deposit.history') }}" style="display:flex;align-items:center;justify-content:center;background:rgba(245,166,35,.06);border:1px solid rgba(245,166,35,.18);border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#f5a623;text-decoration:none;">View All Deposits</a>
+                            <a href="{{ route('member.deposit.history') }}" style="display:flex;align-items:center;justify-content:center;background:rgba(0,210,230,.06);border:1px solid rgba(0,210,230,.18);border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#00d2e6;text-decoration:none;">View All Deposits</a>
                         </div>
                     @endif
                 </div>
@@ -229,8 +229,8 @@
                 <div id="withdrawal-list" class="xa-list">
                     @forelse($withdrawals as $withdrawal)
                         <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(26,34,53,.8);">
-                            <div style="width:38px;height:38px;border-radius:11px;background:rgba(245,166,35,.10);border:1px solid rgba(245,166,35,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                <i class="bi bi-arrow-up-circle" style="font-size:17px;color:#f5a623;"></i>
+                            <div style="width:38px;height:38px;border-radius:11px;background:rgba(0,210,230,.10);border:1px solid rgba(0,210,230,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <i class="bi bi-arrow-up-circle" style="font-size:17px;color:#00d2e6;"></i>
                             </div>
                             <div style="flex:1;min-width:0;">
                                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
@@ -239,7 +239,7 @@
                                         <div style="font-size:11px;color:#3a4d66;font-family:monospace;">{{ $withdrawal->reference }}</div>
                                     </div>
                                     <div style="text-align:right;">
-                                        <div style="font-size:13px;font-weight:700;color:#f5a623;font-family:monospace;">-{{ number_format($withdrawal->amount, 2) }}</div>
+                                        <div style="font-size:13px;font-weight:700;color:#00d2e6;font-family:monospace;">-{{ number_format($withdrawal->amount, 2) }}</div>
                                         <span class="xa-status {{ $withdrawal->status }}">{{ ucfirst($withdrawal->status) }}</span>
                                     </div>
                                 </div>
@@ -260,7 +260,7 @@
                     @endforelse
                     @if ($withdrawals->count() > 0)
                         <div style="padding:12px 16px;">
-                            <a href="{{ route('member.withdraw.history') }}" style="display:flex;align-items:center;justify-content:center;background:rgba(245,166,35,.06);border:1px solid rgba(245,166,35,.18);border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#f5a623;text-decoration:none;">View All Withdrawals</a>
+                            <a href="{{ route('member.withdraw.history') }}" style="display:flex;align-items:center;justify-content:center;background:rgba(0,210,230,.06);border:1px solid rgba(0,210,230,.18);border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#00d2e6;text-decoration:none;">View All Withdrawals</a>
                         </div>
                     @endif
                 </div>
@@ -286,7 +286,7 @@
                                 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
                                     <span style="font-size:11px;color:#3a4d66;"><i class="bi bi-calendar3 me-1"></i>{{ $commission->created_at->format('d M Y, H:i') }}</span>
                                     @if ($commission->source_user_id)
-                                        <span style="font-size:11px;color:#f5a623;"><i class="bi bi-person me-1"></i>From referral</span>
+                                        <span style="font-size:11px;color:#00d2e6;"><i class="bi bi-person me-1"></i>From referral</span>
                                     @endif
                                 </div>
                             </div>
@@ -299,7 +299,7 @@
                     @endforelse
                     @if ($commissions->count() > 0)
                         <div style="padding:12px 16px;">
-                            <a href="#" style="display:flex;align-items:center;justify-content:center;background:rgba(245,166,35,.06);border:1px solid rgba(245,166,35,.18);border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#f5a623;text-decoration:none;">View All Commissions</a>
+                            <a href="#" style="display:flex;align-items:center;justify-content:center;background:rgba(0,210,230,.06);border:1px solid rgba(0,210,230,.18);border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#00d2e6;text-decoration:none;">View All Commissions</a>
                         </div>
                     @endif
                 </div>
@@ -309,13 +309,13 @@
             <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-radius:20px;overflow:hidden;">
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 13px;border-bottom:1px solid #1a2235;">
                     <span style="font-size:13px;font-weight:700;color:#e2eaf8;">Wallet List</span>
-                    <span style="background:rgba(245,166,35,.10);border:1px solid rgba(245,166,35,.20);border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700;color:#f5a623;">{{ $wallets->count() }}/3</span>
+                    <span style="background:rgba(0,210,230,.10);border:1px solid rgba(0,210,230,.20);border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700;color:#00d2e6;">{{ $wallets->count() }}/3</span>
                 </div>
 
                 {{-- Currency Info --}}
-                <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #1a2235;background:rgba(245,166,35,.03);">
-                    <div style="width:36px;height:36px;border-radius:10px;background:rgba(245,166,35,.10);border:1px solid rgba(245,166,35,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <span style="color:#f5a623;font-size:17px;font-weight:700;">₮</span>
+                <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #1a2235;background:rgba(0,210,230,.03);">
+                    <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,210,230,.10);border:1px solid rgba(0,210,230,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <span style="color:#00d2e6;font-size:17px;font-weight:700;">₮</span>
                     </div>
                     <div>
                         <div style="font-size:10px;color:#3a4d66;margin-bottom:2px;">Currency</div>
@@ -341,7 +341,7 @@
                                     </span>
                                 </div>
                                 <div style="font-size:12px;font-weight:700;color:#e2eaf8;margin-bottom:3px;font-family:monospace;word-break:break-all;">{{ $wallet->account_number }}</div>
-                                <div style="font-size:11px;color:#f5a623;"><i class="bi bi-info-circle me-1"></i>{{ $wallet->getTypeLabel() }}</div>
+                                <div style="font-size:11px;color:#00d2e6;"><i class="bi bi-info-circle me-1"></i>{{ $wallet->getTypeLabel() }}</div>
                             </div>
                         </div>
                         <div style="display:flex;gap:6px;flex-shrink:0;margin-left:10px;">
@@ -365,7 +365,7 @@
 
                 <div style="padding:12px 16px;">
                     <button data-bs-toggle="modal" data-bs-target="#addWalletModal" @if($wallets->count() >= 3) disabled @endif
-                        style="width:100%;background:rgba(245,166,35,.06);border:1px solid rgba(245,166,35,.20);border-radius:12px;padding:11px;font-size:13px;font-weight:700;color:#f5a623;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;opacity:{{ $wallets->count() >= 3 ? '.4' : '1' }};">
+                        style="width:100%;background:rgba(0,210,230,.06);border:1px solid rgba(0,210,230,.20);border-radius:12px;padding:11px;font-size:13px;font-weight:700;color:#00d2e6;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;opacity:{{ $wallets->count() >= 3 ? '.4' : '1' }};">
                         <i class="bi bi-plus-circle"></i> Tambah Wallet
                     </button>
                 </div>
@@ -386,9 +386,9 @@
                     @csrf
                     <div class="modal-body" style="padding:18px;">
                         {{-- Currency --}}
-                        <div style="display:flex;align-items:center;gap:10px;background:rgba(245,166,35,.05);border:1px solid rgba(245,166,35,.12);border-radius:10px;padding:12px;margin-bottom:16px;">
-                            <div style="width:36px;height:36px;border-radius:10px;background:rgba(245,166,35,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                <span style="color:#f5a623;font-size:17px;font-weight:700;">₮</span>
+                        <div style="display:flex;align-items:center;gap:10px;background:rgba(0,210,230,.05);border:1px solid rgba(0,210,230,.12);border-radius:10px;padding:12px;margin-bottom:16px;">
+                            <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,210,230,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <span style="color:#00d2e6;font-size:17px;font-weight:700;">₮</span>
                             </div>
                             <div>
                                 <div style="font-size:10px;color:#3a4d66;margin-bottom:2px;">Currency</div>
@@ -411,7 +411,7 @@
                                             <div style="font-size:13px;font-weight:700;color:#e2eaf8;">{{ $name }}</div>
                                             <div style="font-size:11px;color:#3a4d66;">{{ $desc }}</div>
                                         </div>
-                                        <i class="bi bi-check-circle-fill xa-network-check" style="font-size:18px;color:#f5a623;opacity:{{ $val === 'trc20' ? '1' : '0' }};transition:opacity .15s;"></i>
+                                        <i class="bi bi-check-circle-fill xa-network-check" style="font-size:18px;color:#00d2e6;opacity:{{ $val === 'trc20' ? '1' : '0' }};transition:opacity .15s;"></i>
                                     </div>
                                 </label>
                                 @endforeach
@@ -430,7 +430,7 @@
                     </div>
                     <div class="modal-footer" style="border-top:1px solid #1a2235;padding:14px 18px;gap:8px;">
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" style="background:rgba(255,255,255,.04);border:1px solid #1a2235;color:#7a8fad;border-radius:10px;padding:9px 18px;font-size:13px;">Batal</button>
-                        <button type="submit" style="background:linear-gradient(135deg,#f5a623 0%,#e08800 100%);border:none;border-radius:10px;padding:9px 22px;font-size:13px;font-weight:700;color:#080b12;cursor:pointer;">Simpan</button>
+                        <button type="submit" style="background:linear-gradient(135deg,#00d2e6 0%,#e08800 100%);border:none;border-radius:10px;padding:9px 22px;font-size:13px;font-weight:700;color:#080b12;cursor:pointer;">Simpan</button>
                     </div>
                 </form>
             </div>
@@ -449,9 +449,9 @@
                     @csrf @method('PUT')
                     <div class="modal-body" style="padding:18px;">
                         {{-- Currency --}}
-                        <div style="display:flex;align-items:center;gap:10px;background:rgba(245,166,35,.05);border:1px solid rgba(245,166,35,.12);border-radius:10px;padding:12px;margin-bottom:16px;">
-                            <div style="width:36px;height:36px;border-radius:10px;background:rgba(245,166,35,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                <span style="color:#f5a623;font-size:17px;font-weight:700;">₮</span>
+                        <div style="display:flex;align-items:center;gap:10px;background:rgba(0,210,230,.05);border:1px solid rgba(0,210,230,.12);border-radius:10px;padding:12px;margin-bottom:16px;">
+                            <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,210,230,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <span style="color:#00d2e6;font-size:17px;font-weight:700;">₮</span>
                             </div>
                             <div>
                                 <div style="font-size:10px;color:#3a4d66;margin-bottom:2px;">Currency</div>
@@ -474,7 +474,7 @@
                                             <div style="font-size:13px;font-weight:700;color:#e2eaf8;">{{ $name }}</div>
                                             <div style="font-size:11px;color:#3a4d66;">{{ $desc }}</div>
                                         </div>
-                                        <i class="bi bi-check-circle-fill xa-network-check" style="font-size:18px;color:#f5a623;opacity:0;transition:opacity .15s;"></i>
+                                        <i class="bi bi-check-circle-fill xa-network-check" style="font-size:18px;color:#00d2e6;opacity:0;transition:opacity .15s;"></i>
                                     </div>
                                 </label>
                                 @endforeach
@@ -493,7 +493,7 @@
                     </div>
                     <div class="modal-footer" style="border-top:1px solid #1a2235;padding:14px 18px;gap:8px;">
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" style="background:rgba(255,255,255,.04);border:1px solid #1a2235;color:#7a8fad;border-radius:10px;padding:9px 18px;font-size:13px;">Batal</button>
-                        <button type="submit" style="background:linear-gradient(135deg,#f5a623 0%,#e08800 100%);border:none;border-radius:10px;padding:9px 22px;font-size:13px;font-weight:700;color:#080b12;cursor:pointer;">Update</button>
+                        <button type="submit" style="background:linear-gradient(135deg,#00d2e6 0%,#e08800 100%);border:none;border-radius:10px;padding:9px 22px;font-size:13px;font-weight:700;color:#080b12;cursor:pointer;">Update</button>
                     </div>
                 </form>
             </div>
@@ -502,7 +502,7 @@
 
     <style>
         /* Tab active state */
-        .xa-tab.active { color: #f5a623 !important; background: rgba(245,166,35,.06) !important; }
+        .xa-tab.active { color: #00d2e6 !important; background: rgba(0,210,230,.06) !important; }
         .xa-tab:not(.active) .xa-tab-line { display: none; }
 
         /* Transaction list show/hide */
@@ -514,15 +514,15 @@
             display: inline-block; padding: 2px 7px; border-radius: 5px;
             font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px;
         }
-        .xa-status.pending  { background: rgba(245,166,35,.12); color: #f5a623; border: 1px solid rgba(245,166,35,.25); }
+        .xa-status.pending  { background: rgba(0,210,230,.12); color: #00d2e6; border: 1px solid rgba(0,210,230,.25); }
         .xa-status.approved { background: rgba(100,160,255,.12); color: #64a0ff; border: 1px solid rgba(100,160,255,.25); }
-        .xa-status.completed{ background: rgba(0,212,138,.12); color: #00d48a; border: 1px solid rgba(0,212,138,.25); }
+        .xa-status.completed{ background: rgba(38,222,129,.12); color: #26de81; border: 1px solid rgba(38,222,129,.25); }
         .xa-status.rejected { background: rgba(240,79,90,.12); color: #f04f5a; border: 1px solid rgba(240,79,90,.25); }
 
         /* Network card selected */
         .xa-network-radio:checked ~ .xa-network-card {
-            background: rgba(245,166,35,.08) !important;
-            border-color: rgba(245,166,35,.40) !important;
+            background: rgba(0,210,230,.08) !important;
+            border-color: rgba(0,210,230,.40) !important;
         }
         .xa-network-radio:checked ~ .xa-network-card .xa-network-check { opacity: 1 !important; }
     </style>
@@ -541,11 +541,11 @@
 
             const activeTab = event.target.closest('.xa-tab');
             activeTab.classList.add('active');
-            activeTab.style.color = '#f5a623';
+            activeTab.style.color = '#00d2e6';
             const line = activeTab.querySelector('.xa-tab-line');
             if (line) line.style.display = 'block';
             const count = activeTab.querySelector('span:last-child');
-            if (count) { count.style.background = '#f5a623'; count.style.color = '#080b12'; }
+            if (count) { count.style.background = '#00d2e6'; count.style.color = '#080b12'; }
             document.getElementById(type + '-list').classList.add('active');
         }
 

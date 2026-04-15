@@ -8,12 +8,12 @@
 
                 {{-- Total Network --}}
                 <div style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 100%);border:1px solid #1a2235;border-radius:16px;padding:16px;position:relative;overflow:hidden;">
-                    <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,138,.12) 0%,transparent 65%);pointer-events:none;"></div>
-                    <div style="width:34px;height:34px;border-radius:10px;background:rgba(0,212,138,.10);border:1px solid rgba(0,212,138,.18);display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
-                        <i class="bi bi-people-fill" style="font-size:15px;color:#00d48a;"></i>
+                    <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(38,222,129,.12) 0%,transparent 65%);pointer-events:none;"></div>
+                    <div style="width:34px;height:34px;border-radius:10px;background:rgba(38,222,129,.10);border:1px solid rgba(38,222,129,.18);display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+                        <i class="bi bi-people-fill" style="font-size:15px;color:#26de81;"></i>
                     </div>
                     <div style="font-size:10px;color:#3a4d66;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px;">Total Network</div>
-                    <div style="font-family:monospace;font-size:26px;font-weight:700;color:#f5a623;letter-spacing:-1px;line-height:1;">{{ $totalTeam }}</div>
+                    <div style="font-family:monospace;font-size:26px;font-weight:700;color:#00d2e6;letter-spacing:-1px;line-height:1;">{{ $totalTeam }}</div>
                 </div>
 
                 {{-- Direct Team --}}
@@ -30,12 +30,12 @@
 
             {{-- ── REFERRAL CARD ────────────────────────────────── --}}
             <div class="mb-3" style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 60%,#0a1118 100%);border:1px solid #1a2235;border-radius:20px;padding:16px;position:relative;overflow:hidden;">
-                <div style="position:absolute;top:-25px;right:-25px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.08) 0%,transparent 65%);pointer-events:none;"></div>
+                <div style="position:absolute;top:-25px;right:-25px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(0,210,230,.08) 0%,transparent 65%);pointer-events:none;"></div>
 
                 {{-- Header --}}
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
-                    <div style="width:30px;height:30px;border-radius:9px;background:rgba(245,166,35,.10);border:1px solid rgba(245,166,35,.20);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="bi bi-gift-fill" style="font-size:13px;color:#f5a623;"></i>
+                    <div style="width:30px;height:30px;border-radius:9px;background:rgba(0,210,230,.10);border:1px solid rgba(0,210,230,.20);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i class="bi bi-gift-fill" style="font-size:13px;color:#00d2e6;"></i>
                     </div>
                     <span style="font-size:13px;font-weight:700;color:#e2eaf8;">Referral Saya</span>
                 </div>
@@ -44,8 +44,8 @@
                 <div style="margin-bottom:12px;">
                     <div style="font-size:10px;color:#3a4d66;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;">Kode Referral</div>
                     <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);border:1px solid #1a2235;border-radius:10px;padding:10px 12px;">
-                        <span style="font-family:monospace;font-size:15px;font-weight:700;color:#f5a623;letter-spacing:1px;" id="referralCode">{{ $user->refferal_code }}</span>
-                        <button onclick="copyReferralCode()" style="background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.22);border-radius:7px;padding:5px 10px;color:#f5a623;font-size:13px;cursor:pointer;">
+                        <span style="font-family:monospace;font-size:15px;font-weight:700;color:#00d2e6;letter-spacing:1px;" id="referralCode">{{ $user->refferal_code }}</span>
+                        <button onclick="copyReferralCode()" style="background:rgba(0,210,230,.12);border:1px solid rgba(0,210,230,.22);border-radius:7px;padding:5px 10px;color:#00d2e6;font-size:13px;cursor:pointer;">
                             <i class="bi bi-clipboard" id="copyCodeIcon"></i>
                         </button>
                     </div>
@@ -56,7 +56,7 @@
                     <div style="font-size:10px;color:#3a4d66;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;">Link Referral</div>
                     <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid #1a2235;border-radius:10px;padding:10px 12px;">
                         <span style="font-family:monospace;font-size:11px;color:#7a8fad;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;" id="referralLink">{{ $referralLink }}</span>
-                        <button onclick="copyReferralLink()" style="background:rgba(0,212,138,.08);border:1px solid rgba(0,212,138,.18);border-radius:7px;padding:5px 10px;color:#00d48a;font-size:13px;cursor:pointer;flex-shrink:0;">
+                        <button onclick="copyReferralLink()" style="background:rgba(38,222,129,.08);border:1px solid rgba(38,222,129,.18);border-radius:7px;padding:5px 10px;color:#26de81;font-size:13px;cursor:pointer;flex-shrink:0;">
                             <i class="bi bi-link-45deg" id="copyLinkIcon"></i>
                         </button>
                     </div>
@@ -113,9 +113,9 @@
                             </div>
 
                             @if ($member->level > 1)
-                                <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(245,166,35,.06);border-left:2px solid rgba(245,166,35,.35);padding:3px 8px;border-radius:4px;margin-bottom:3px;">
-                                    <i class="bi bi-arrow-return-right" style="font-size:10px;color:#f5a623;"></i>
-                                    <span style="font-size:11px;color:#7a8fad;">Direferral oleh: <span style="color:#f5a623;">{{ $member->referrer_name }}</span></span>
+                                <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,210,230,.06);border-left:2px solid rgba(0,210,230,.35);padding:3px 8px;border-radius:4px;margin-bottom:3px;">
+                                    <i class="bi bi-arrow-return-right" style="font-size:10px;color:#00d2e6;"></i>
+                                    <span style="font-size:11px;color:#7a8fad;">Direferral oleh: <span style="color:#00d2e6;">{{ $member->referrer_name }}</span></span>
                                 </div>
                             @endif
 
@@ -156,9 +156,9 @@
             flex-shrink: 0;
         }
         .xt-tab.active {
-            background: #f5a623;
+            background: #00d2e6;
             color: #080b12;
-            border-color: #f5a623;
+            border-color: #00d2e6;
             font-weight: 700;
         }
         .xt-tab:hover:not(.active) {
@@ -167,9 +167,9 @@
         }
 
         /* ── Level badge colors ── */
-        .xt-lvl-1 { background: rgba(0,212,138,.12);  color: #00d48a; }
+        .xt-lvl-1 { background: rgba(38,222,129,.12);  color: #26de81; }
         .xt-lvl-2 { background: rgba(100,160,255,.12); color: #64a0ff; }
-        .xt-lvl-3 { background: rgba(245,166,35,.12);  color: #f5a623; }
+        .xt-lvl-3 { background: rgba(0,210,230,.12);  color: #00d2e6; }
         .xt-lvl-4 { background: rgba(153,69,255,.12);  color: #9945ff; }
         .xt-lvl-5 { background: rgba(240,79,90,.12);   color: #f04f5a; }
         .xt-lvl-6 { background: rgba(122,143,173,.10); color: #7a8fad; }
@@ -184,7 +184,7 @@
 
     <script>
         function showToast(message, type = 'success') {
-            const bgColor = type === 'success' ? '#00d48a' : '#f04f5a';
+            const bgColor = type === 'success' ? '#26de81' : '#f04f5a';
             const toast = document.createElement('div');
             toast.style.cssText = `position:fixed;top:20px;right:20px;background:${bgColor};color:#080b12;padding:10px 18px;border-radius:10px;z-index:9999;font-size:13px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.4);`;
             toast.textContent = message;

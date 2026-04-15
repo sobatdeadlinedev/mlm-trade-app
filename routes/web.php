@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Admin\TradingSignalController;
 use App\Http\Controllers\Auth\ForgetPasswordController;
 use App\Http\Controllers\Member\BalanceTransferController;
+use App\Http\Controllers\Member\TradeController as MemberTradeController;
 use App\Http\Controllers\Admin\TeamController as AdminTeamController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Member\TeamController as MemberTeamController;
@@ -146,14 +147,20 @@ Route::prefix('member')->name('member.')->middleware(['auth', 'role:member'])->g
         Route::get('/', [MemberDashboardController::class, 'index'])->name('index');
     });
 
-    // Trading Signals (di invest)
+    // Trading (new individual flow)
     Route::prefix('invest')->name('invest.')->group(function () {
-        Route::get('/', [MemberInvestController::class, 'index'])->name('index'); // List signals
-        Route::get('/detail', [MemberInvestController::class, 'detail'])->name('detail'); // Signal detail
-        Route::get('/history', [MemberSignalController::class, 'history'])->name('history'); // Trading history
+        Route::get('/', [MemberTradeController::class, 'index'])->name('index');
+        Route::post('/store', [MemberTradeController::class, 'store'])->name('store');
+        Route::get('/price/{pair}', [MemberTradeController::class, 'price'])->name('price');
+        Route::get('/status/{trade}', [MemberTradeController::class, 'status'])->name('status');
+        Route::get('/history', [MemberTradeController::class, 'history'])->name('history');
+
+        // Old admin signal system (kept)
+        Route::get('/signals', [MemberInvestController::class, 'detail'])->name('signals');
+        Route::get('/signals/detail', [MemberInvestController::class, 'detail'])->name('signals.detail');
     });
 
-    // Signal actions
+    // Signal actions (old system)
     Route::post('/signals/{id}/join', [MemberSignalController::class, 'join'])->name('signals.join');
 
     Route::prefix('team')->name('team.')->group(function () {
@@ -196,4 +203,5 @@ Route::prefix('member')->name('member.')->middleware(['auth', 'role:member'])->g
         Route::post('/transfer/to-trade', [BalanceTransferController::class, 'exchangeToTrade'])->name('transfer.to-trade');
         Route::post('/transfer/to-exchange', [BalanceTransferController::class, 'tradeToExchange'])->name('transfer.to-exchange');
     });
+
 });

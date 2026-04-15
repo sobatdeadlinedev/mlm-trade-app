@@ -8,7 +8,7 @@
                 <div>
                     <div style="font-size:11px;color:#3a4d66;letter-spacing:.6px;margin-bottom:3px;">Keamanan Akun</div>
                     <h5 class="mb-0 fw-bold" style="letter-spacing:-.4px;color:#e2eaf8;">
-                        Verifikasi <span style="color:#00d48a;">Identitas</span>
+                        Verifikasi <span style="color:#26de81;">Identitas</span>
                     </h5>
                 </div>
                 <div style="width:38px;height:38px;border-radius:11px;background:#0d1120;border:1px solid #1a2235;display:flex;align-items:center;justify-content:center;font-size:15px;color:#7a8fad;flex-shrink:0;">
@@ -18,9 +18,9 @@
 
             {{-- ── ALERTS ── --}}
             @if (session('success'))
-                <div class="mb-3" style="background:rgba(0,212,138,.08);border:1px solid rgba(0,212,138,.25);border-left:3px solid #00d48a;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;">
-                    <i class="bi bi-check-circle-fill" style="color:#00d48a;font-size:14px;flex-shrink:0;"></i>
-                    <span style="font-size:12px;color:#00d48a;">{{ session('success') }}</span>
+                <div class="mb-3" style="background:rgba(38,222,129,.08);border:1px solid rgba(38,222,129,.25);border-left:3px solid #26de81;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;">
+                    <i class="bi bi-check-circle-fill" style="color:#26de81;font-size:14px;flex-shrink:0;"></i>
+                    <span style="font-size:12px;color:#26de81;">{{ session('success') }}</span>
                 </div>
             @endif
             @if (session('error'))
@@ -36,10 +36,10 @@
             @if (!$verification || !$verification->submitted_at)
 
                 {{-- Info bar --}}
-                <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-left:3px solid #f5a623;border-radius:14px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;">
-                    <i class="bi bi-info-circle-fill" style="font-size:14px;color:#f5a623;flex-shrink:0;margin-top:1px;"></i>
+                <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-left:3px solid #00d2e6;border-radius:14px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;">
+                    <i class="bi bi-info-circle-fill" style="font-size:14px;color:#00d2e6;flex-shrink:0;margin-top:1px;"></i>
                     <div>
-                        <div style="font-size:10px;font-weight:700;color:#f5a623;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px;">Informasi</div>
+                        <div style="font-size:10px;font-weight:700;color:#00d2e6;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px;">Informasi</div>
                         <div style="font-size:12px;color:#7a8fad;line-height:1.55;">Pastikan foto identitas dan selfie terlihat jelas untuk mempercepat proses verifikasi.</div>
                     </div>
                 </div>
@@ -50,8 +50,8 @@
                     {{-- ── CARD: Data Diri ── --}}
                     <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-radius:20px;overflow:hidden;">
                         <div style="padding:14px 16px 13px;border-bottom:1px solid #1a2235;display:flex;align-items:center;gap:10px;">
-                            <div style="width:30px;height:30px;border-radius:9px;background:rgba(0,212,138,.1);border:1px solid rgba(0,212,138,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                <i class="bi bi-person-fill" style="font-size:13px;color:#00d48a;"></i>
+                            <div style="width:30px;height:30px;border-radius:9px;background:rgba(38,222,129,.1);border:1px solid rgba(38,222,129,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <i class="bi bi-person-fill" style="font-size:13px;color:#26de81;"></i>
                             </div>
                             <span style="font-size:13px;font-weight:700;color:#e2eaf8;">Data Diri</span>
                         </div>
@@ -102,8 +102,8 @@
                     {{-- ── CARD: Foto Identitas ── --}}
                     <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-radius:20px;overflow:hidden;">
                         <div style="padding:14px 16px 13px;border-bottom:1px solid #1a2235;display:flex;align-items:center;gap:10px;">
-                            <div style="width:30px;height:30px;border-radius:9px;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                <i class="bi bi-card-image" style="font-size:13px;color:#f5a623;"></i>
+                            <div style="width:30px;height:30px;border-radius:9px;background:rgba(0,210,230,.1);border:1px solid rgba(0,210,230,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <i class="bi bi-card-image" style="font-size:13px;color:#00d2e6;"></i>
                             </div>
                             <span style="font-size:13px;font-weight:700;color:#e2eaf8;">Foto Identitas</span>
                         </div>
@@ -149,7 +149,7 @@
 
                     {{-- ── SUBMIT BUTTON ── --}}
                     <button type="submit"
-                        style="width:100%;padding:14px;border-radius:14px;background:linear-gradient(135deg,#f5a623,#e8940f);border:none;color:#080b12;font-size:14px;font-weight:700;letter-spacing:.3px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+                        style="width:100%;padding:14px;border-radius:14px;background:linear-gradient(135deg,#00d2e6,#00b8cc);border:none;color:#080b12;font-size:14px;font-weight:700;letter-spacing:.3px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
                         <i class="bi bi-shield-check" style="font-size:15px;"></i>
                         Ajukan Verifikasi
                     </button>
@@ -162,12 +162,12 @@
 
                 {{-- Status badge --}}
                 <div class="mb-3" style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 60%,#0a1118 100%);border:1px solid #1a2235;border-radius:20px;padding:24px 20px;position:relative;overflow:hidden;text-align:center;">
-                    <div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.08) 0%,transparent 65%);pointer-events:none;"></div>
-                    <div style="width:68px;height:68px;margin:0 auto 16px;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;">
-                        <i class="bi bi-clock-history" style="font-size:30px;color:#f5a623;"></i>
+                    <div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(0,210,230,.08) 0%,transparent 65%);pointer-events:none;"></div>
+                    <div style="width:68px;height:68px;margin:0 auto 16px;background:rgba(0,210,230,.1);border:1px solid rgba(0,210,230,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                        <i class="bi bi-clock-history" style="font-size:30px;color:#00d2e6;"></i>
                     </div>
-                    <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(245,166,35,.07);border:1px solid rgba(245,166,35,.2);border-radius:99px;padding:3px 10px;font-size:10px;font-weight:700;color:#f5a623;letter-spacing:.6px;margin-bottom:12px;">
-                        <span style="width:5px;height:5px;border-radius:50%;background:#f5a623;display:inline-block;animation:xi-blink 1.6s infinite;"></span>
+                    <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,210,230,.07);border:1px solid rgba(0,210,230,.2);border-radius:99px;padding:3px 10px;font-size:10px;font-weight:700;color:#00d2e6;letter-spacing:.6px;margin-bottom:12px;">
+                        <span style="width:5px;height:5px;border-radius:50%;background:#00d2e6;display:inline-block;animation:xi-blink 1.6s infinite;"></span>
                         MENUNGGU REVIEW
                     </div>
                     <h6 style="color:#e2eaf8;font-weight:700;margin-bottom:6px;">Verifikasi Sedang Diproses</h6>
@@ -203,12 +203,12 @@
 
                 {{-- Status badge --}}
                 <div class="mb-3" style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 60%,#0a1118 100%);border:1px solid #1a2235;border-radius:20px;padding:24px 20px;position:relative;overflow:hidden;text-align:center;">
-                    <div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,138,.08) 0%,transparent 65%);pointer-events:none;"></div>
-                    <div style="width:68px;height:68px;margin:0 auto 16px;background:rgba(0,212,138,.1);border:1px solid rgba(0,212,138,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;">
-                        <i class="bi bi-patch-check-fill" style="font-size:30px;color:#00d48a;"></i>
+                    <div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(38,222,129,.08) 0%,transparent 65%);pointer-events:none;"></div>
+                    <div style="width:68px;height:68px;margin:0 auto 16px;background:rgba(38,222,129,.1);border:1px solid rgba(38,222,129,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                        <i class="bi bi-patch-check-fill" style="font-size:30px;color:#26de81;"></i>
                     </div>
-                    <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,212,138,.07);border:1px solid rgba(0,212,138,.2);border-radius:99px;padding:3px 10px;font-size:10px;font-weight:700;color:#00d48a;letter-spacing:.6px;margin-bottom:12px;">
-                        <span style="width:5px;height:5px;border-radius:50%;background:#00d48a;display:inline-block;animation:xi-blink 1.6s infinite;"></span>
+                    <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(38,222,129,.07);border:1px solid rgba(38,222,129,.2);border-radius:99px;padding:3px 10px;font-size:10px;font-weight:700;color:#26de81;letter-spacing:.6px;margin-bottom:12px;">
+                        <span style="width:5px;height:5px;border-radius:50%;background:#26de81;display:inline-block;animation:xi-blink 1.6s infinite;"></span>
                         TERVERIFIKASI
                     </div>
                     <h6 style="color:#e2eaf8;font-weight:700;margin-bottom:6px;">Akun Anda Terverifikasi</h6>
@@ -221,7 +221,7 @@
                 {{-- Data terverifikasi --}}
                 <div style="background:#0d1120;border:1px solid #1a2235;border-radius:20px;overflow:hidden;">
                     <div style="padding:14px 16px 13px;border-bottom:1px solid #1a2235;display:flex;align-items:center;gap:8px;">
-                        <i class="bi bi-shield-fill-check" style="font-size:13px;color:#00d48a;"></i>
+                        <i class="bi bi-shield-fill-check" style="font-size:13px;color:#26de81;"></i>
                         <span style="font-size:13px;font-weight:700;color:#e2eaf8;">Data Terverifikasi</span>
                     </div>
                     <div style="padding:4px 0;">
@@ -264,8 +264,8 @@
         }
         .vf-input::placeholder { color: #3a4d66; }
         .vf-input:focus {
-            border-color: rgba(0,212,138,.4);
-            background: rgba(0,212,138,.04);
+            border-color: rgba(38,222,129,.4);
+            background: rgba(38,222,129,.04);
         }
         .vf-input.vf-invalid { border-color: rgba(240,79,90,.5); }
         select.vf-input { cursor: pointer; }
@@ -281,8 +281,8 @@
             transition: border-color .2s, background .2s;
         }
         .vf-upload:hover {
-            border-color: rgba(0,212,138,.35);
-            background: rgba(0,212,138,.03);
+            border-color: rgba(38,222,129,.35);
+            background: rgba(38,222,129,.03);
         }
         .vf-preview-wrap img {
             width: 100%;

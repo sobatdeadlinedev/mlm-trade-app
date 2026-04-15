@@ -13,8 +13,8 @@
         <div style="display:flex;align-items:center;gap:8px;">
 
             {{-- Live pill --}}
-            <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,212,138,.07);border:1px solid rgba(0,212,138,.18);border-radius:99px;padding:3px 10px;font-size:10px;font-weight:700;color:#00d48a;letter-spacing:.6px;">
-                <span style="width:5px;height:5px;border-radius:50%;background:#00d48a;display:inline-block;flex-shrink:0;animation:xi-blink 1.6s infinite;"></span>
+            <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(38,222,129,.07);border:1px solid rgba(38,222,129,.18);border-radius:99px;padding:3px 10px;font-size:10px;font-weight:700;color:#26de81;letter-spacing:.6px;">
+                <span style="width:5px;height:5px;border-radius:50%;background:#26de81;display:inline-block;flex-shrink:0;animation:xi-blink 1.6s infinite;"></span>
                 LIVE
             </div>
 

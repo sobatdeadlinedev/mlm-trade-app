@@ -15,23 +15,23 @@
             {{-- ── SUMMARY CARDS ────────────────────────────────── --}}
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
                 <div style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 100%);border:1px solid #1a2235;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;">
-                    <div style="position:absolute;top:-15px;right:-15px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.12) 0%,transparent 65%);pointer-events:none;"></div>
-                    <div style="width:38px;height:38px;border-radius:11px;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.20);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="bi bi-clock-history" style="font-size:16px;color:#f5a623;"></i>
+                    <div style="position:absolute;top:-15px;right:-15px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,rgba(0,210,230,.12) 0%,transparent 65%);pointer-events:none;"></div>
+                    <div style="width:38px;height:38px;border-radius:11px;background:rgba(0,210,230,.12);border:1px solid rgba(0,210,230,.20);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i class="bi bi-clock-history" style="font-size:16px;color:#00d2e6;"></i>
                     </div>
                     <div>
                         <div style="font-size:10px;color:#3a4d66;letter-spacing:.4px;text-transform:uppercase;margin-bottom:3px;">Pending</div>
-                        <div style="font-family:monospace;font-size:20px;font-weight:700;color:#f5a623;">{{ $pendingCount }}</div>
+                        <div style="font-family:monospace;font-size:20px;font-weight:700;color:#00d2e6;">{{ $pendingCount }}</div>
                     </div>
                 </div>
                 <div style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 100%);border:1px solid #1a2235;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;">
-                    <div style="position:absolute;top:-15px;right:-15px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,138,.10) 0%,transparent 65%);pointer-events:none;"></div>
-                    <div style="width:38px;height:38px;border-radius:11px;background:rgba(0,212,138,.10);border:1px solid rgba(0,212,138,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="bi bi-check-circle" style="font-size:16px;color:#00d48a;"></i>
+                    <div style="position:absolute;top:-15px;right:-15px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,rgba(38,222,129,.10) 0%,transparent 65%);pointer-events:none;"></div>
+                    <div style="width:38px;height:38px;border-radius:11px;background:rgba(38,222,129,.10);border:1px solid rgba(38,222,129,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i class="bi bi-check-circle" style="font-size:16px;color:#26de81;"></i>
                     </div>
                     <div>
                         <div style="font-size:10px;color:#3a4d66;letter-spacing:.4px;text-transform:uppercase;margin-bottom:3px;">Completed</div>
-                        <div style="font-family:monospace;font-size:20px;font-weight:700;color:#00d48a;">{{ $completedCount }}</div>
+                        <div style="font-family:monospace;font-size:20px;font-weight:700;color:#26de81;">{{ $completedCount }}</div>
                     </div>
                 </div>
             </div>
@@ -41,8 +41,8 @@
                 @foreach(['all'=>'All','pending'=>'Pending','approved'=>'Approved','rejected'=>'Rejected','completed'=>'Completed'] as $key=>$label)
                 <button class="xwh-tab {{ $key === 'all' ? 'active' : '' }}" onclick="filterTransactions('{{ $key }}')"
                     style="padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0;border:1px solid;
-                    background:{{ $key === 'all' ? '#f5a623' : 'rgba(255,255,255,.04)' }};
-                    border-color:{{ $key === 'all' ? '#f5a623' : '#1a2235' }};
+                    background:{{ $key === 'all' ? '#00d2e6' : 'rgba(255,255,255,.04)' }};
+                    border-color:{{ $key === 'all' ? '#00d2e6' : '#1a2235' }};
                     color:{{ $key === 'all' ? '#080b12' : '#3a4d66' }};">
                     {{ $label }}
                 </button>
@@ -55,9 +55,9 @@
                 @forelse($transactions as $transaction)
                 @php
                     $ic = match($transaction->status) {
-                        'pending'   => ['bg'=>'rgba(245,166,35,.12)','br'=>'rgba(245,166,35,.22)','cl'=>'#f5a623'],
+                        'pending'   => ['bg'=>'rgba(0,210,230,.12)','br'=>'rgba(0,210,230,.22)','cl'=>'#00d2e6'],
                         'approved'  => ['bg'=>'rgba(100,160,255,.12)','br'=>'rgba(100,160,255,.22)','cl'=>'#64a0ff'],
-                        'completed' => ['bg'=>'rgba(0,212,138,.12)','br'=>'rgba(0,212,138,.22)','cl'=>'#00d48a'],
+                        'completed' => ['bg'=>'rgba(38,222,129,.12)','br'=>'rgba(38,222,129,.22)','cl'=>'#26de81'],
                         'cancelled' => ['bg'=>'rgba(120,130,150,.12)','br'=>'rgba(120,130,150,.22)','cl'=>'#6c7a8d'],
                         default     => ['bg'=>'rgba(240,79,90,.12)','br'=>'rgba(240,79,90,.22)','cl'=>'#f04f5a'],
                     };
@@ -114,7 +114,7 @@
                             @endif
                             <div style="display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid rgba(26,34,53,.6);">
                                 <span style="font-size:11px;color:#3a4d66;">You Receive</span>
-                                <span style="font-size:11px;font-weight:600;color:#00d48a;font-family:monospace;">{{ number_format($transaction->amount, 2) }} USDT</span>
+                                <span style="font-size:11px;font-weight:600;color:#26de81;font-family:monospace;">{{ number_format($transaction->amount, 2) }} USDT</span>
                             </div>
                             <div style="display:flex;justify-content:space-between;padding:7px 10px;{{ $transaction->status === 'completed' && $transaction->updated_at ? 'border-bottom:1px solid rgba(26,34,53,.6);' : '' }}">
                                 <span style="font-size:11px;color:#3a4d66;">Date</span>
@@ -158,7 +158,7 @@
     </div>
 
     <style>
-        .xwh-tab.active { background:#f5a623 !important; border-color:#f5a623 !important; color:#080b12 !important; }
+        .xwh-tab.active { background:#00d2e6 !important; border-color:#00d2e6 !important; color:#080b12 !important; }
         .xwh-item:last-child { border-bottom:none !important; }
     </style>
 
@@ -171,8 +171,8 @@
                 t.style.color = '#3a4d66';
             });
             event.target.classList.add('active');
-            event.target.style.background = '#f5a623';
-            event.target.style.borderColor = '#f5a623';
+            event.target.style.background = '#00d2e6';
+            event.target.style.borderColor = '#00d2e6';
             event.target.style.color = '#080b12';
 
             document.querySelectorAll('.xwh-item').forEach(item => {

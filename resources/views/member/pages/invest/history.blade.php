@@ -1,219 +1,137 @@
 @extends('member.layouts.app')
+
 @section('content')
-    <div class="scrollable-content">
-        <div class="content-section">
+<div class="scrollable-content">
+<div class="content-section" style="padding:14px 16px 100px;">
 
-            {{-- ── BACK BUTTON ──────────────────────────────────── --}}
-            <div class="mb-3">
-                <a href="{{ route('member.invest.index') }}" style="display:inline-flex;align-items:center;gap:7px;background:#0d1120;border:1px solid #1a2235;border-radius:10px;padding:8px 14px;text-decoration:none;color:#7a8fad;font-size:13px;transition:all .15s;" onmouseover="this.style.color='#e2eaf8'" onmouseout="this.style.color='#7a8fad'">
-                    <i class="bi bi-arrow-left" style="font-size:13px;"></i> Back to Signals
-                </a>
+    {{-- Page Title --}}
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div>
+            <div style="font-size:11px;color:#2a3355;letter-spacing:.6px;margin-bottom:2px;">RIWAYAT</div>
+            <h5 style="font-size:16px;font-weight:800;color:#e2eaf8;margin:0;">Trading History</h5>
+        </div>
+        <a href="{{ route('member.invest.index') }}"
+           style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(0,210,230,.08);border:1px solid rgba(0,210,230,.25);border-radius:10px;color:#00d2e6;text-decoration:none;font-size:12px;font-weight:700;">
+            <i class="bi bi-lightning-charge-fill"></i> Trade
+        </a>
+    </div>
+
+    {{-- Stats --}}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+        <div style="background:#0d1120;border:1px solid #1a2238;border-radius:16px;padding:14px;">
+            <div style="font-size:9px;color:#2a3355;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;">Total PnL</div>
+            <div style="font-family:monospace;font-size:20px;font-weight:800;color:{{ $totalPnl >= 0 ? '#26de81' : '#f04f5a' }};">
+                {{ $totalPnl >= 0 ? '+' : '' }}${{ number_format(abs($totalPnl), 2) }}
             </div>
-
-            {{-- ── STATS CARDS ──────────────────────────────────── --}}
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-
-                <div style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 100%);border:1px solid #1a2235;border-radius:16px;padding:16px;position:relative;overflow:hidden;">
-                    <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(100,160,255,.10) 0%,transparent 65%);pointer-events:none;"></div>
-                    <div style="font-size:10px;color:#3a4d66;letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px;">Total Joined</div>
-                    <div style="font-family:monospace;font-size:26px;font-weight:700;color:#e2eaf8;letter-spacing:-1px;line-height:1;">{{ $totalJoined }}</div>
-                    <div style="font-size:11px;color:#3a4d66;margin-top:3px;">Signals</div>
-                </div>
-
-                <div style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 100%);border:1px solid #1a2235;border-radius:16px;padding:16px;position:relative;overflow:hidden;">
-                    <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba({{ $winRate >= 50 ? '0,212,138' : '240,79,90' }},.10) 0%,transparent 65%);pointer-events:none;"></div>
-                    <div style="font-size:10px;color:#3a4d66;letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px;">Win Rate</div>
-                    <div style="font-family:monospace;font-size:26px;font-weight:700;color:{{ $winRate >= 50 ? '#00d48a' : '#f04f5a' }};letter-spacing:-1px;line-height:1;">{{ number_format($winRate, 1) }}%</div>
-                    <div style="font-size:11px;color:#3a4d66;margin-top:3px;">{{ $totalWins }}/{{ $totalSettled }} Wins</div>
-                </div>
-
+        </div>
+        <div style="background:#0d1120;border:1px solid #1a2238;border-radius:16px;padding:14px;">
+            <div style="font-size:9px;color:#2a3355;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;">Win Rate</div>
+            <div style="font-family:monospace;font-size:20px;font-weight:800;color:#00d2e6;">
+                {{ number_format($winRate, 1) }}%
             </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
-
-                <div style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 100%);border:1px solid #1a2235;border-radius:16px;padding:16px;position:relative;overflow:hidden;">
-                    <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba({{ $totalProfitLoss >= 0 ? '0,212,138' : '240,79,90' }},.10) 0%,transparent 65%);pointer-events:none;"></div>
-                    <div style="font-size:10px;color:#3a4d66;letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px;">Total P/L</div>
-                    <div style="font-family:monospace;font-size:18px;font-weight:700;color:{{ $totalProfitLoss >= 0 ? '#00d48a' : '#f04f5a' }};letter-spacing:-.5px;line-height:1;">{{ $totalProfitLoss >= 0 ? '+' : '' }}$&nbsp;{{ number_format($totalProfitLoss, 2) }}</div>
-                    <div style="font-size:11px;color:#3a4d66;margin-top:3px;">Profit/Loss</div>
-                </div>
-
-                <div style="background:linear-gradient(135deg,#0f1c2e 0%,#0d1420 100%);border:1px solid #1a2235;border-radius:16px;padding:16px;position:relative;overflow:hidden;">
-                    <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.10) 0%,transparent 65%);pointer-events:none;"></div>
-                    <div style="font-size:10px;color:#3a4d66;letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px;">Total Fees</div>
-                    <div style="font-family:monospace;font-size:18px;font-weight:700;color:#f5a623;letter-spacing:-.5px;line-height:1;">$&nbsp;{{ number_format($totalFees, 2) }}</div>
-                    <div style="font-size:11px;color:#3a4d66;margin-top:3px;">Trading Fees</div>
-                </div>
-
+        </div>
+        <div style="background:#0d1120;border:1px solid #1a2238;border-radius:16px;padding:14px;">
+            <div style="font-size:9px;color:#2a3355;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;">Total Trades</div>
+            <div style="font-size:20px;font-weight:800;color:#e2eaf8;">{{ $totalTrades }}</div>
+        </div>
+        <div style="background:#0d1120;border:1px solid #1a2238;border-radius:16px;padding:14px;">
+            <div style="font-size:9px;color:#2a3355;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;">Win / Lose</div>
+            <div style="font-size:16px;font-weight:800;">
+                <span style="color:#26de81;">{{ $totalWins }}</span>
+                <span style="color:#2a3355;font-size:12px;"> / </span>
+                <span style="color:#f04f5a;">{{ $totalLoses }}</span>
             </div>
-
-            {{-- ── HISTORY LIST ─────────────────────────────────── --}}
-            <div style="font-size:13px;font-weight:700;color:#e2eaf8;margin-bottom:12px;">Trading History</div>
-
-            @forelse($participants as $participant)
-                @php
-                    $signal = $participant->signal;
-                    $coinInfo = $signal->getCoinInfo();
-                    $isPending = $signal->status != 'settled' || $signal->result === null;
-                    $isWin = $signal->result === 'win';
-                    $isSettled = $participant->status === 'settled';
-                    $profitLossAmount = $participant->profit_loss ?? 0;
-                    $feeAmount = $participant->fee_amount ?? 0;
-                    $netResult = $profitLossAmount - $feeAmount;
-                    $isFinalProfit = $netResult > 0;
-
-                    $direction = '';
-                    $directionIcon = '';
-                    $dirColor = '#7a8fad';
-                    $userOutcome = '';
-
-                    if ($isPending) {
-                        $direction = 'PENDING';
-                        $dirColor = '#f5a623';
-                    } else {
-                        $adminChoice = strtolower($signal->admin_choice ?? '');
-                        if ($adminChoice === 'call') {
-                            $direction = 'CALL';
-                            $directionIcon = '↑';
-                            $dirColor = '#00d48a';
-                        } elseif ($adminChoice === 'put') {
-                            $direction = 'PUT';
-                            $directionIcon = '↓';
-                            $dirColor = '#f04f5a';
-                        } else {
-                            $direction = 'N/A';
-                        }
-                        if ($isSettled) {
-                            $userOutcome = $signal->result === 'win'
-                                ? '<i class="bi bi-check-circle-fill" style="color:#00d48a;font-size:10px;margin-left:3px;"></i>'
-                                : '<i class="bi bi-x-circle-fill" style="color:#f04f5a;font-size:10px;margin-left:3px;"></i>';
-                        }
-                    }
-
-                    $resultColor = $isPending ? 'rgba(245,166,35,.12)' : ($isWin ? 'rgba(0,212,138,.07)' : 'rgba(240,79,90,.07)');
-                    $resultBorder = $isPending ? '#f5a623' : ($isWin ? '#00d48a' : '#f04f5a');
-                @endphp
-
-                <div style="background:#0d1120;border:1px solid #1a2235;border-radius:16px;overflow:hidden;margin-bottom:10px;">
-
-                    {{-- Card Header --}}
-                    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #1a2235;background:{{ $resultColor }};">
-                        <div style="display:flex;align-items:center;gap:8px;">
-                            <span style="display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.4px;
-                                background:{{ $isPending ? 'rgba(245,166,35,.15)' : ($isWin ? 'rgba(0,212,138,.15)' : 'rgba(240,79,90,.15)') }};
-                                color:{{ $isPending ? '#f5a623' : ($isWin ? '#00d48a' : '#f04f5a') }};
-                                border:1px solid {{ $isPending ? 'rgba(245,166,35,.25)' : ($isWin ? 'rgba(0,212,138,.25)' : 'rgba(240,79,90,.25)') }};">
-                                {{ strtoupper($signal->title ?? 'SIGNAL') }}
-                            </span>
-                            <span style="font-size:13px;font-weight:700;color:#e2eaf8;">{{ $coinInfo['symbol'] }}</span>
-                        </div>
-                        <span style="font-size:12px;font-weight:700;color:{{ $dirColor }};">
-                            {{ $direction }} {{ $directionIcon }} {!! $userOutcome !!}
-                        </span>
-                    </div>
-
-                    {{-- Card Body --}}
-                    <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
-
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <span style="font-size:12px;color:#3a4d66;">time period</span>
-                            <span style="font-size:12px;color:#e2eaf8;">
-                                @if ($isPending) ~ @else
-                                    {{ $signal->opened_at ? $signal->opened_at->format('H:i') : '-' }} –
-                                    {{ $signal->closed_at ? $signal->closed_at->format('H:i') : '-' }}
-                                @endif
-                            </span>
-                        </div>
-
-                        @if (!$isPending && $isSettled && $feeAmount > 0)
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <span style="font-size:12px;color:#3a4d66;">trading fee (1%)</span>
-                            <span style="font-size:12px;color:#f5a623;font-family:monospace;">-{{ number_format($feeAmount, 2) }}</span>
-                        </div>
-                        @endif
-
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <span style="font-size:12px;color:#3a4d66;">net profit/loss</span>
-                            <span style="font-size:12px;font-weight:700;font-family:monospace;color:{{ $isFinalProfit ? '#00d48a' : '#f04f5a' }};">
-                                @if ($isPending) ~
-                                @else {{ $isSettled ? ($netResult >= 0 ? '+' : '') . number_format($netResult, 2) : '-' }}
-                                @endif
-                            </span>
-                        </div>
-
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <span style="font-size:12px;color:#3a4d66;">rate of return</span>
-                            <span style="font-size:12px;color:#e2eaf8;font-family:monospace;">
-                                @if ($isPending) ~ @else {{ $isSettled ? number_format($signal->rate_of_return, 2) . '%' : '-' }} @endif
-                            </span>
-                        </div>
-
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <span style="font-size:12px;color:#3a4d66;">order quantity</span>
-                            <span style="font-size:12px;color:#e2eaf8;font-family:monospace;">{{ number_format($participant->bet_amount, 2) }}</span>
-                        </div>
-
-                        <div style="height:1px;background:#1a2235;"></div>
-
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <span style="font-size:12px;color:#3a4d66;">opening price</span>
-                            <span style="font-size:12px;color:#e2eaf8;font-family:monospace;">
-                                @if ($isPending) ~ @else {{ number_format($signal->entry_price, 3) }} @endif
-                            </span>
-                        </div>
-
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <span style="font-size:12px;color:#3a4d66;">settlement price</span>
-                            <span style="font-size:12px;color:#e2eaf8;font-family:monospace;">
-                                @if ($isPending) ~ @else {{ $isSettled ? number_format($signal->target_price, 3) : '-' }} @endif
-                            </span>
-                        </div>
-
-                        <div style="height:1px;background:#1a2235;"></div>
-
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <span style="font-size:12px;color:#3a4d66;">order time</span>
-                            <span style="font-size:12px;color:#7a8fad;font-family:monospace;">{{ $participant->joined_at->format('Y-m-d H:i:s') }}</span>
-                        </div>
-
-                    </div>
-                </div>
-
-            @empty
-                <div style="background:#0d1120;border:1px solid #1a2235;border-radius:16px;padding:40px 20px;text-align:center;">
-                    <div style="width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid #1a2235;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
-                        <i class="bi bi-clock-history" style="font-size:26px;color:#3a4d66;"></i>
-                    </div>
-                    <div style="font-size:14px;color:#7a8fad;margin-bottom:5px;">No trading history yet</div>
-                    <div style="font-size:12px;color:#3a4d66;">Join signals to start trading</div>
-                </div>
-            @endforelse
-
-            {{-- ── PAGINATION ───────────────────────────────────── --}}
-            @if ($participants->hasPages())
-                <div style="display:flex;justify-content:center;margin-bottom:12px;">
-                    {{ $participants->links() }}
-                </div>
-            @endif
-
-            {{-- ── INFO CARD ────────────────────────────────────── --}}
-            <div class="mb-3" style="background:#0d1120;border:1px solid #1a2235;border-left:3px solid #f5a623;border-radius:14px;padding:14px 16px;display:flex;align-items:flex-start;gap:10px;">
-                <i class="bi bi-info-circle-fill" style="font-size:16px;color:#f5a623;flex-shrink:0;margin-top:1px;"></i>
-                <div>
-                    <div style="font-size:12px;font-weight:700;color:#e2eaf8;margin-bottom:6px;">About Results</div>
-                    <div style="display:flex;flex-direction:column;gap:4px;">
-                        @foreach([
-                            'Trading Fee = 1% of your bet amount (deducted on win only)',
-                        ] as $info)
-                        <div style="display:flex;align-items:flex-start;gap:6px;">
-                            <span style="width:4px;height:4px;border-radius:50%;background:#3a4d66;flex-shrink:0;margin-top:5px;"></span>
-                            <span style="font-size:12px;color:#7a8fad;line-height:1.5;">{{ $info }}</span>
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-
         </div>
     </div>
+
+    {{-- Trade List --}}
+    <div style="background:#0d1120;border:1px solid #1a2238;border-radius:18px;overflow:hidden;">
+
+        @forelse($trades as $trade)
+        <div style="padding:14px 16px;border-bottom:1px solid #1a2238;{{ $loop->last ? 'border-bottom:none;' : '' }}">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                {{-- Pair + direction --}}
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+                                background:{{ $trade->direction === 'call' ? 'rgba(38,222,129,.12)' : 'rgba(240,79,90,.12)' }};
+                                border:1px solid {{ $trade->direction === 'call' ? 'rgba(38,222,129,.3)' : 'rgba(240,79,90,.3)' }};">
+                        <i class="bi bi-arrow-{{ $trade->direction === 'call' ? 'up' : 'down' }}-circle-fill"
+                           style="color:{{ $trade->direction === 'call' ? '#26de81' : '#f04f5a' }};font-size:16px;"></i>
+                    </div>
+                    <div>
+                        <div style="font-size:13px;font-weight:700;color:#e2eaf8;">{{ $trade->pair_label }}</div>
+                        <div style="font-size:10px;color:#8892a4;">{{ $trade->created_at->format('d M Y, H:i') }}</div>
+                    </div>
+                </div>
+
+                {{-- Result badge --}}
+                @if($trade->status === 'open')
+                <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);color:#f5c518;">OPEN</span>
+                @elseif($trade->result === 'win')
+                <div style="text-align:right;">
+                    <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(38,222,129,.1);border:1px solid rgba(38,222,129,.3);color:#26de81;display:block;margin-bottom:3px;">WIN</span>
+                    <span style="font-family:monospace;font-size:12px;font-weight:800;color:#26de81;">+${{ number_format($trade->profit_amount, 2) }}</span>
+                </div>
+                @else
+                <div style="text-align:right;">
+                    <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(240,79,90,.1);border:1px solid rgba(240,79,90,.3);color:#f04f5a;display:block;margin-bottom:3px;">LOSE</span>
+                    <span style="font-family:monospace;font-size:12px;font-weight:800;color:#f04f5a;">-${{ number_format($trade->amount, 2) }}</span>
+                </div>
+                @endif
+            </div>
+
+            {{-- Price detail --}}
+            <div style="display:flex;gap:10px;">
+                <div style="flex:1;background:rgba(255,255,255,.02);border-radius:8px;padding:7px 10px;">
+                    <div style="font-size:9px;color:#2a3355;letter-spacing:.3px;margin-bottom:2px;">Entry</div>
+                    <div style="font-family:monospace;font-size:11px;font-weight:700;color:#8892a4;">${{ number_format($trade->entry_price, 4) }}</div>
+                </div>
+                <div style="flex:1;background:rgba(255,255,255,.02);border-radius:8px;padding:7px 10px;">
+                    <div style="font-size:9px;color:#2a3355;letter-spacing:.3px;margin-bottom:2px;">Close</div>
+                    <div style="font-family:monospace;font-size:11px;font-weight:700;color:#8892a4;">
+                        {{ $trade->close_price ? '$'.number_format($trade->close_price, 4) : '--' }}
+                    </div>
+                </div>
+                <div style="flex:1;background:rgba(255,255,255,.02);border-radius:8px;padding:7px 10px;">
+                    <div style="font-size:9px;color:#2a3355;letter-spacing:.3px;margin-bottom:2px;">Amount</div>
+                    <div style="font-family:monospace;font-size:11px;font-weight:700;color:#e2eaf8;">${{ number_format($trade->amount, 2) }}</div>
+                </div>
+            </div>
+        </div>
+        @empty
+        <div style="padding:36px 20px;text-align:center;">
+            <i class="bi bi-bar-chart-line" style="font-size:36px;color:#2a3355;display:block;margin-bottom:10px;"></i>
+            <div style="font-size:14px;font-weight:600;color:#8892a4;margin-bottom:4px;">Belum ada trade</div>
+            <div style="font-size:12px;color:#2a3355;">Mulai trading sekarang!</div>
+            <a href="{{ route('member.invest.index') }}"
+               style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 20px;background:linear-gradient(135deg,#00d2e6,#00b8cc);border-radius:12px;color:#090d1a;font-weight:800;font-size:13px;text-decoration:none;">
+                <i class="bi bi-lightning-charge-fill"></i> Open Trade
+            </a>
+        </div>
+        @endforelse
+    </div>
+
+    {{-- Pagination --}}
+    @if($trades->hasPages())
+    <div style="margin-top:14px;display:flex;justify-content:center;gap:6px;">
+        @if($trades->onFirstPage())
+            <span style="padding:7px 12px;background:rgba(255,255,255,.03);border:1px solid #1a2238;border-radius:8px;color:#2a3355;font-size:12px;">‹</span>
+        @else
+            <a href="{{ $trades->previousPageUrl() }}" style="padding:7px 12px;background:#0d1120;border:1px solid #1a2238;border-radius:8px;color:#8892a4;font-size:12px;text-decoration:none;">‹</a>
+        @endif
+
+        <span style="padding:7px 14px;background:rgba(0,210,230,.1);border:1px solid rgba(0,210,230,.3);border-radius:8px;color:#00d2e6;font-size:12px;font-weight:700;">
+            {{ $trades->currentPage() }} / {{ $trades->lastPage() }}
+        </span>
+
+        @if($trades->hasMorePages())
+            <a href="{{ $trades->nextPageUrl() }}" style="padding:7px 12px;background:#0d1120;border:1px solid #1a2238;border-radius:8px;color:#8892a4;font-size:12px;text-decoration:none;">›</a>
+        @else
+            <span style="padding:7px 12px;background:rgba(255,255,255,.03);border:1px solid #1a2238;border-radius:8px;color:#2a3355;font-size:12px;">›</span>
+        @endif
+    </div>
+    @endif
+
+</div>
+</div>
 @endsection
